@@ -9,16 +9,13 @@ import Navbar from '@/components/layout/AppNavbar';
 const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <>
-      {/* Top navigation bar */}
-      <Navbar />
-
       {/* Main app layout below navbar */}
-      <div className='flex pt-16 h-[calc(100vh-4rem)] w-full'>
+      <div className='flex h-[calc(100vh-4rem)] w-full'>
         <SidebarProvider>
           <AppSidebar />
-          <ProtectedRoute>
+          {/* <ProtectedRoute> */}
             <div className='w-full'>{children}</div>
-          </ProtectedRoute>
+          {/* </ProtectedRoute> */}
         </SidebarProvider>
       </div>
     </>

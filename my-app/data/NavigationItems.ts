@@ -1,15 +1,16 @@
-import userIcon from '@/public/icons/sidebar/all-user-icon.svg';
-import dashboardIcon from '@/public/icons/sidebar/dashboard-icon.svg';
-import emailCampaignsIcon from '@/public/icons/sidebar/email-campaign-icon.svg';
-import eventCategoryIcon from '@/public/icons/sidebar/event-category.svg';
-import eventsIcon from '@/public/icons/sidebar/event-icon.svg';
-import refundIcon from '@/public/icons/sidebar/refund-icon.svg';
-import smsCampaignsIcon from '@/public/icons/sidebar/sms-campaign-icon.svg';
-import stubBannersIcon from '@/public/icons/sidebar/stub-banner-icon.svg';
-import stubRevenueIcon from '@/public/icons/sidebar/stub-revenue.svg';
-import verificationIcon from '@/public/icons/sidebar/verification-icon.svg';
-import rolesAndPermissionIcon from '@/public/icons/sidebar/roles-and-permission.svg';
-import { Settings, User2 } from 'lucide-react';
+import {
+  Banknote,
+  Bell,
+  Car,
+  FileText,
+  HandFist,
+  LayoutDashboard,
+  PartyPopper,
+  Settings,
+  ShoppingCart,
+  SquareChartGantt,
+  Users2,
+} from "lucide-react";
 
 // Navigation types
 export interface NavigationItem {
@@ -21,160 +22,88 @@ export interface NavigationItem {
 }
 
 export interface NavigationSection {
-  title: string;
+  title?: string;
   items: NavigationItem[];
 }
-
 
 export const navigationItems = (selectedTab: string): NavigationSection[] => {
   return [
     {
-      title: 'Overview',
       items: [
         {
-          title: 'Dashboard',
-          url: '/dashboard',
-          icon: dashboardIcon,
+          title: "Dashboard",
+          url: "/dashboard",
+          icon: LayoutDashboard,
         },
       ],
     },
     {
-      title: 'Events Management',
+      title: "Catalog",
       items: [
         {
-          title: 'All Events',
-          url: '/events',
-          icon: eventsIcon,
+          title: "Products",
+          url: "/catalog/products",
+          icon: SquareChartGantt,
         },
         {
-          title: 'Event Category',
-          url: '/events/category',
-          icon: eventCategoryIcon,
+          title: "Users",
+          url: "/catalog/users",
+          icon: Users2,
         },
         {
-          title: 'Event Sub-Category',
-          url: '/events/sub-category',
-          icon: eventCategoryIcon,
-        },
-        {
-          title: 'Event Interest',
-          url: '/events/interest',
-          icon: eventCategoryIcon,
+          title: "Orders",
+          url: "/catalog/orders",
+          icon: ShoppingCart,
         },
       ],
     },
     {
-      title: 'User Management',
+      title: "Operations",
       items: [
         {
-          title: 'All Users',
-          url: '/users',
-          icon: userIcon,
+          title: "Logistics",
+          url: "/operations/logistics",
+          icon: Car,
         },
         {
-          title: 'Attendees',
-          url: '/users/attendees',
-          icon: userIcon,
+          title: "Payments",
+          url: "/operations/payments",
+          icon: Banknote,
         },
         {
-          title: 'Organizers',
-          url: '/users/organizers',
-          icon: eventCategoryIcon,
-        },
-        {
-          title: 'Verification',
-          url: '/users/verification',
-          icon: verificationIcon,
+          title: "Promotions",
+          url: "/operations/promotions",
+          icon: PartyPopper,
         },
       ],
     },
     {
-      title: 'Finance & Payouts',
+      title: "Customer Care",
       items: [
         {
-          title: 'Stub Revenue',
-          url: '/finance/revenue',
-          icon: stubRevenueIcon,
+          title: "Support",
+          url: "/customer-care/support",
+          icon: HandFist,
         },
         {
-          title: 'Taxes & Fee ',
-          url: '/finance/taxes-fees',
-          icon: stubRevenueIcon,
-        },
-        {
-          title: 'Payout Settings',
-          url: '/finance/payout-settings',
-          icon: stubRevenueIcon,
-        },
-        {
-          title: 'Refund History',
-          url: '/finance/refund-history',
-          icon: refundIcon,
+          title: "Notifications",
+          url: "/customer-care/notifications",
+          icon: Bell,
         },
       ],
     },
     {
-      title: 'Marketing',
+      title: "Management",
       items: [
         {
-          title: 'Stub Banners',
-          url: '/marketing/stub-banners',
-          icon: stubBannersIcon,
+          title: "Contents",
+          icon: FileText,
+          url: "/management/contents",
         },
         {
-          title: 'Email Campaigns',
-          url: '/marketing/email-campaigns',
-          icon: emailCampaignsIcon,
-        },
-        {
-          title: 'SMS Campaigns',
-          url: '/marketing/sms-campaigns',
-          icon: smsCampaignsIcon,
-        },
-        {
-          title: 'Promo Codes',
-          url: '/marketing/promo-codes',
-          icon: stubRevenueIcon,
-        },
-      ],
-    },
-    {
-      title: 'Support & Helpdesk',
-      items: [
-        {
-          title: 'Support Tickets',
-          url: '/support/tickets',
-          icon: stubRevenueIcon,
-        },
-        {
-          title: 'Manage Articles',
-          url: '/support/articles',
-          icon: stubRevenueIcon,
-        },
-        {
-          title: 'Manage FAQs',
-          url: '/support/faqs',
-          icon: stubRevenueIcon,
-        },
-      ],
-    },
-    {
-      title: 'Terms & Policies',
-      items: [
-        {
-          title: 'Platform policies',
-          url: '/platform-policies',
-          icon: stubRevenueIcon,
-        },
-      ],
-    },
-    {
-      title: 'Roles & Permissions',
-      items: [
-        {
-          title: 'Roles & Permissions',
-          url: '/roles',
-          icon: rolesAndPermissionIcon,
+          title: "Settings",
+          url: "/management/settings",
+          icon: Settings,
         },
       ],
     },
@@ -183,9 +112,8 @@ export const navigationItems = (selectedTab: string): NavigationSection[] => {
 
 export const bottomNavigationItems = [
   {
-    title: 'Settings',
-    url: '/settings',
+    title: "Settings",
+    url: "/settings",
     icon: Settings,
   },
 ];
-

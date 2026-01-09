@@ -1,14 +1,13 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import * as React from 'react';
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import * as React from "react";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from '@/components/ui/collapsible';
+} from "@/components/ui/collapsible";
 import {
   Sidebar,
   SidebarContent,
@@ -22,11 +21,12 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarRail,
-} from '@/components/ui/sidebar';
-import { NavigationItem, navigationItems } from '@/data/NavigationItems';
+} from "@/components/ui/sidebar";
+import { NavigationItem, navigationItems } from "@/data/NavigationItems";
+import Image from "next/image";
 
 interface NavigationSection {
-  title: string;
+  title?: string;
   items: NavigationItem[];
 }
 
@@ -41,12 +41,12 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
   // - a sub-item is active when its segments are a prefix of pathname segments
   // - otherwise main is active when its root segment matches pathname root
   const pathSegments = React.useMemo(
-    () => (pathname ? pathname.split('/').filter(Boolean) : []),
+    () => (pathname ? pathname.split("/").filter(Boolean) : []),
     [pathname]
   );
 
   const splitSegments = React.useCallback((u: string) => {
-    return u ? u.split('/').filter(Boolean) : [];
+    return u ? u.split("/").filter(Boolean) : [];
   }, []);
 
   const startsWithSegments = React.useCallback(
@@ -66,10 +66,10 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
     (targetUrl: string) => {
       if (!pathname) return false;
       // normalize trailing slashes then test either exact match or "child" path
-      const normalize = (u: string) => (u ? u.replace(/\/+$/g, '') : '');
+      const normalize = (u: string) => (u ? u.replace(/\/+$/g, "") : "");
       const p = normalize(pathname);
       const t = normalize(targetUrl);
-      return p === t || p.startsWith(t + '/');
+      return p === t || p.startsWith(t + "/");
     },
     [pathname]
   );
@@ -80,8 +80,8 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
       currentPathname: string | null,
       segs: string[]
     ) => {
-      let main = '';
-      let sub = '';
+      let main = "";
+      let sub = "";
       let foundSubMatch = false;
 
       for (const section of sections) {
@@ -92,7 +92,7 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
               // Check for exact match first, then path prefix
               if (
                 currentPathname === s.url ||
-                (currentPathname && currentPathname.startsWith(s.url + '/'))
+                (currentPathname && currentPathname.startsWith(s.url + "/"))
               ) {
                 return { mainItem: item.title, subItem: s.title };
               }
@@ -134,8 +134,8 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
 
   const getMenuButtonClassName = React.useCallback((isSelected: boolean) => {
     return isSelected
-      ? 'rounded-lg py-5 bg-[#8DC73F] font-light hover:bg-[#dafdab] text-white transition-all duration-200 ease-in-out group-data-[collapsible=icon]:py-3 group-data-[collapsible=icon]:px-3'
-      : 'text-[#696D61] py-5 rounded-full hover:bg-[#f5f5f5] transition-all duration-200 ease-in-out group-data-[collapsible=icon]:py-3 group-data-[collapsible=icon]:px-3';
+      ? "rounded-lg py-5 font-light  transition-all duration-200 ease-in-out group-data-[collapsible=icon]:py-3 group-data-[collapsible=icon]:px-3 bg-primary text-secondary"
+      : " py-5 rounded-lg transition-all duration-200 ease-in-out group-data-[collapsible=icon]:py-3 group-data-[collapsible=icon]:px-3";
   }, []);
 
   const renderNavigationItem = React.useCallback(
@@ -158,21 +158,15 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
                   onClick={() => handleTabSelection(item.url)}
                 >
                   {item.icon && (
-                    <Image
-                      src={item.icon}
-                      alt={`${item.title} icon`}
-                      width={20}
-                      height={20}
-                      className='h-5 w-5 group-data-[collapsible=icon]:h-4 group-data-[collapsible=icon]:w-4'
-                    />
+                    <item.icon className="h-5 w-5 group-data-[collapsible=icon]:h-4 group-data-[collapsible=icon]:w-4" />
                   )}
-                  <span className='font-medium group-data-[collapsible=icon]:sr-only'>
+                  <span className="font-medium group-data-[collapsible=icon]:sr-only">
                     {item.title}
                   </span>
                 </SidebarMenuButton>
               </CollapsibleTrigger>
-              <CollapsibleContent className='group-data-[collapsible=icon]:hidden'>
-                <SidebarMenuSub className='ml-4 mt-2 space-y-1'>
+              <CollapsibleContent className="group-data-[collapsible=icon]:hidden">
+                <SidebarMenuSub className="ml-4 mt-2 space-y-1">
                   {item.items!.map((subItem) => {
                     const isSubItemActive =
                       isMainItemActive &&
@@ -189,9 +183,9 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
                             onClick={() =>
                               handleSubItemSelection(subItem.title, item.title)
                             }
-                            className='flex items-center w-full'
+                            className="flex items-center w-full"
                           >
-                            <span className='text-sm font-medium '>
+                            <span className="text-sm font-medium ">
                               {subItem.title}
                             </span>
                           </Link>
@@ -229,24 +223,18 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
             <Link
               href={item.url}
               onClick={() => handleTabSelection(item.url)} // fixed: pass URL not title
-              className='flex items-center w-full'
+              className="flex items-center w-full"
             >
               {item.icon && (
-                <Image
-                  src={item.icon}
-                  alt={`${item.title} icon`}
-                  width={20}
-                  height={20}
-                  className='h-5 w-5 group-data-[collapsible=icon]:h-4 group-data-[collapsible=icon]:w-4'
-                />
+                <item.icon className="h-5 w-5 group-data-[collapsible=icon]:h-4 group-data-[collapsible=icon]:w-4" />
               )}
-              <span className='font-medium group-data-[collapsible=icon]:sr-only'>
+              <span className="font-medium group-data-[collapsible=icon]:sr-only">
                 {item.title}
               </span>
             </Link>
           </SidebarMenuButton>
-          {item.title === 'Messages' && (
-            <SidebarMenuBadge className='bg-[#8DC73F] rounded-full text-white text-xs font-semibold px-2 py-1 shadow-sm group-data-[collapsible=icon]:hidden'>
+          {item.title === "Messages" && (
+            <SidebarMenuBadge className=" rounded-full  text-xs font-semibold px-2 py-1 shadow-sm group-data-[collapsible=icon]:hidden">
               5
             </SidebarMenuBadge>
           )}
@@ -268,23 +256,34 @@ export function AppSidebar({ ...props }: AppSidebarProps) {
 
   return (
     <Sidebar
-      className='border-r border-sidebar-border bg-gray-400 group-data-[collapsible=icon]:pl-0  mt-12  group-data-[collapsible=icon]:w-16 shadow-sm transition-all duration-300 ease-in-out'
+      className="border-r border-sidebar-border  group-data-[collapsible=icon]:pl-0 group-data-[collapsible=icon]:w-16 shadow-sm transition-all duration-300 ease-in-out"
       {...props}
     >
-      <SidebarContent className=' py-6 bg-white mb-6 group-data-[collapsible=icon]:gap-4 group-data-[collapsible=icon]:px-2'>
+      <div className="flex items-center space-x-3">
+        <Image
+          height={80}
+          width={150}
+          alt="logo"
+          src={"/logo/logoFull.png"}
+          className="py-2"
+        />
+      </div>
+      <SidebarContent className=" py-6 pb-28 bg-primary-foreground text-primary group-data-[collapsible=icon]:gap-4 group-data-[collapsible=icon]:px-2">
         {navigationItems(pathname).map((section) => (
           <SidebarGroup key={section.title}>
-            <SidebarGroupLabel className='text-xs font-medium text-[#696D61] uppercase tracking-wider mb-2'>
-              {section.title}
-            </SidebarGroupLabel>
-            <SidebarMenu className='space-y-2 text-gray-700 group-data-[collapsible=icon]:space-y-1'>
+            {section.title && (
+              <SidebarGroupLabel className="text-xs font-medium  uppercase text-primary tracking-wider mb-2">
+                {section.title}
+              </SidebarGroupLabel>
+            )}
+            <SidebarMenu className="space-y-2 group-data-[collapsible=icon]:space-y-1">
               {section.items.map(renderNavigationItem)}
             </SidebarMenu>
           </SidebarGroup>
         ))}
       </SidebarContent>
 
-      <SidebarRail className='transition-colors duration-200 ease-in-out ' />
+      <SidebarRail className="transition-colors duration-200 ease-in-out " />
     </Sidebar>
   );
 }

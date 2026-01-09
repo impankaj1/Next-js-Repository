@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans, Geist, Geist_Mono, Sora } from "next/font/google";
 import "./globals.css";
-import { ReduxProvider } from '@/lib/redux/ReduxProvider';
-import { AuthProvider } from '@/components/context/auth-context';
-import { QueryProvider } from '@/lib/tanstack-query/QueryProvder';
-import { ThemeProvider } from '@/components/theme-provider';
+import { ReduxProvider } from "@/lib/redux/ReduxProvider";
+import { AuthProvider } from "@/components/context/auth-context";
+import { QueryProvider } from "@/lib/tanstack-query/QueryProvder";
+import { ThemeProvider } from "@/components/theme-provider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -27,16 +33,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en'>
+    <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${sora.variable} ${dmSans.variable} ${geistMono.variable} antialiased`}
       >
         <AuthProvider>
           <ReduxProvider>
             <QueryProvider>
               <ThemeProvider
-                attribute='class'
-                defaultTheme='system'
+                attribute="class"
+                defaultTheme="dark"
                 enableSystem
                 disableTransitionOnChange
               >
@@ -44,7 +50,7 @@ export default function RootLayout({
               </ThemeProvider>
             </QueryProvider>
           </ReduxProvider>
-        </AuthProvider>{' '}
+        </AuthProvider>{" "}
       </body>
     </html>
   );
